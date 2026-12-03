@@ -6,6 +6,8 @@ const MITOSIS_IMPORT_PATHS = [
   '/node_modules/@builder.io/mitosis/',
   // possible path if symlinking mitosis locally
   '/mitosis/packages/core/',
+  // Nx Cloud checks out the repository into a folder named `workspace`
+  '/workspace/packages/core/',
 ];
 
 export const findSignals = ({ filePath, project }: { project: Project; filePath: string }) => {

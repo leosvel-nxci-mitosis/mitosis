@@ -45,5 +45,7 @@
       "dependsOn": ["build"]
     }
   },
-  "defaultBase": "main"
+  "defaultBase": "main",
+  "nxCloudAccessToken": "NTA4M2E5MjItMjQ0Ny00ZDg2LWJlMGYtYjA1NDQyZjA5MjcyfHJlYWQtd3JpdGU=",
+  "nxCloudUrl": "https://staging.nx.app"
 }
