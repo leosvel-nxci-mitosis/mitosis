@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://cloud.nx.app/nx-cloud/static/schemas/workflow.schema.json
+# Built from what your GitHub Actions CI runs (.github/workflows/checks.yml).
+# Review the steps before merging.
+triggers:
+  pull-requests:
+    event: PR
+    branches: ['main']
+  pushes:
+    event: PUSH
+    branches: ['main']
+
+workflows:
+  main:
+    runs-on: linux-large-js
+    # Tasks run on this one machine, which fits most workspaces.
+    # For a large workspace, uncomment workers to add 3 more machines like this one.
+    # They start with every run: large runs can finish sooner, and runs usually use more credits.
+    # https://nx.dev/docs/reference/nx-cloud/ci-config#jobsjobworkers
+    # workers: 3
+    steps:
+      # From .github/workflows/checks.yml (job build)
+      - name: 'Run build'
+        script: |
+          yarn nx run-many -t build --exclude=@builder.io/e2e-alpine
+      # From .github/workflows/checks.yml (job test)
+      - name: 'Run test'
+        script: |
+          yarn nx run-many -t test
+      # From .github/workflows/checks.yml (job site)
+      - name: 'Run build for @builder.io/mitosis-site'
+        script: |
+          yarn nx run-many -t build -p @builder.io/mitosis-site
+      # From .github/workflows/checks.yml (job e2e)
+      - name: 'Run e2e for @builder.io/e2e-app'
+        script: |
+          yarn nx run-many -t e2e -p @builder.io/e2e-app
