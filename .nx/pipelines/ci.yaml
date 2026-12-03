@@ -12,11 +12,10 @@ triggers:
 workflows:
   main:
     runs-on: linux-large-js
-    # Tasks run on this one machine, which fits most workspaces.
-    # For a large workspace, uncomment workers to add 3 more machines like this one.
-    # They start with every run: large runs can finish sooner, and runs usually use more credits.
+    # Tasks run on this one machine.
+    # Nx Cloud workers need the runDiscreteTasks API, added in Nx 21. This repository uses Nx 19.
     # https://nx.dev/docs/reference/nx-cloud/ci-config#jobsjobworkers
-    # workers: 3
+    workers: false
     steps:
       # From .github/workflows/checks.yml (job build)
       - name: 'Run build'
