@@ -17,6 +17,11 @@ workflows:
     # https://nx.dev/docs/reference/nx-cloud/ci-config#jobsjobworkers
     workers: false
     steps:
+      # From .github/workflows/checks.yml (job lint)
+      # Runs before the builds, because Prettier would also check the files they generate.
+      - name: 'Run lint'
+        script: |
+          yarn ci:lint
       # From .github/workflows/checks.yml (job build)
       - name: 'Run build'
         script: |

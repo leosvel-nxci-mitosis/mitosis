@@ -1,13 +1,11 @@
-# This workflow runs when new change is pushed to repo OR when a new PR is created
-# It performs all of the tests to make sure everything is good.
+# Nx Cloud runs these checks on pull requests into main and pushes to main (.nx/pipelines/ci.yaml).
+# This workflow only runs when started by hand.
 
 ---
 name: PR Runner
 
 on:
   workflow_dispatch:
-  push:
-  pull_request:
 
 env:
   NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
